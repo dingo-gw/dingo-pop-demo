@@ -1,0 +1,104 @@
+data:
+  embedding_emulator_path: FILL_PATH/embedding_emulator.pt
+  pdet_model_path: FILL_PATH/prob_detection_estimator.pt
+  population_model_name: power_law_peak_truncated
+  population_prior_dict:
+    minimum_mass:
+      type: bilby.core.prior.Uniform
+      minimum: 17.5
+      maximum: 22.5
+    maximum_mass: 
+      type: bilby.core.prior.Uniform
+      minimum: 37.0
+      maximum: 42.0
+    hubble_constant:
+      type: bilby.core.prior.Uniform
+      minimum: 40.0
+      maximum: 80.0
+    alpha: 
+      type: bilby.core.prior.Uniform
+      minimum: -2.0
+      maximum: 4.0
+    beta: 
+      type: bilby.core.prior.Uniform
+      minimum: -2.0
+      maximum: 4.0
+    delta_m:
+      type: bilby.core.prior.Uniform
+      minimum: 2.0
+      maximum: 6.0
+    lambda_peak:
+      type: bilby.core.prior.Uniform
+      minimum: 0.0
+      maximum: 1.0
+    sigma_g:
+      type: bilby.core.prior.Uniform
+      minimum: 1.0
+      maximum: 10.0
+    mu_g:
+      type: bilby.core.prior.Uniform
+      minimum: 20.0
+      maximum: 35.0
+  mf_snr_threshold: 12
+  minimum_population_size: 25
+  maximum_population_size: 1000
+  factor_event_generation: 26
+  kwargs_selection_cut:
+    name: linear-chirp-mass
+    signal_anchor_min: 6.813
+    signal_anchor_max: 33.245
+    dL_anchor_min: 2000
+    dL_anchor_max: 7700
+  size: 50000
+
+model:
+  type: population_transformer+nsf
+  transformer_kwargs:
+    tokenizer:
+      hidden_dims: [1024, 1024, 1024, 1024, 1024]
+      batch_norm: False
+      layer_norm: True
+    transformer:
+      d_model: 1024
+      dim_feedforward: 1024
+      dropout: 0.0
+      nhead: 8
+      num_layers: 10
+      pooling: cls-1
+      norm_first: True
+    final_net:
+      hidden_dims: [1024, 1024, 1024, 1024, 1024]
+      output_dim: 512
+      batch_norm: False
+      layer_norm: True
+  nsf_kwargs:
+    num_flow_steps: 14
+    base_transform_kwargs:
+      hidden_dim: 512
+      num_transform_blocks: 5
+      activation: elu
+      dropout_probability: 0.0
+      batch_norm: False
+      layer_norm: True
+      num_bins: 8
+      base_transform_type: rq-coupling
+
+training:
+  epochs: 800
+  batch_size: 128
+  optimizer:
+    type: adamw
+    lr: 8.0e-5
+  scheduler:
+    type: cosine
+    T_max: 800
+  # scheduler:
+  #   type: reduce_on_plateau
+
+local:
+  device: cuda
+  num_workers: 32
+  runtime_limits:
+    max_time_per_run: 3600000
+    max_epochs_per_run: 900
+  checkpoint_epochs: 40

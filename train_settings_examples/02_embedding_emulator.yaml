@@ -1,0 +1,58 @@
+
+data:
+  posterior_model: FILL_PATH/single_event_npe_model.pt
+  waveform_dataset_path: FILL_PATH/waveform_dataset.hdf5
+  train_fraction: 0.95
+  params_for_embedding: [
+    "chirp_mass",
+    "mass_ratio",
+    "luminosity_distance",
+  ]
+  snr_threshold: 12
+
+model:
+  type: nsf
+  # nsf_kwargs:
+  num_flow_steps: 28
+  base_transform_kwargs:
+    hidden_dim: 512
+    num_transform_blocks: 5
+    activation: elu
+    dropout_probability: 0.0
+    batch_norm: False
+    layer_norm: True
+    num_bins: 8
+    base_transform_type: rq-coupling
+
+
+# Training is divided in stages. They each require all settings as indicated below.
+training:
+  stage_0:
+    epochs: 700
+    asd_dataset_path: FILL_PATH/asds_O3.hdf5
+    # freeze_rb_layer: False
+    optimizer:
+      type: adam
+      lr: 0.0001
+    scheduler:
+      type: cosine
+      T_max: 700
+    batch_size: 4096
+
+# Local settings that have no impact on the final trained network.
+local:
+  device: cuda  # Change this to 'cuda' for training on a GPU.
+  num_workers: 32
+#  wandb:
+#    project: dingo
+#    group: O4
+  runtime_limits:
+    max_time_per_run: 36000
+    max_epochs_per_run: 500
+  checkpoint_epochs: 10
+#   condor:
+#     bid: 100
+#     num_cpus: 16
+#     memory_cpus: 128000
+#     num_gpus: 1
+#     memory_gpus: 8000
