@@ -6,8 +6,8 @@ If you want to use a model obtained from [zenodo](https://zenodo.org/uploads/215
 
 ## Training scripts
 
-If you want to train a model from scratch, you can use the scripts in `training_scripts`. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. 
+If you want to train a model from scratch, you can use the scripts in `training_scripts`. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. There are a few locations where you will need to specify the location of models, we have marked those with `FILL_PATH`. 
 
 ## Waveform dataset generation
 
-The file in under this link allows you to generate a waveform dataset. 
+The file in under [this link](data_and_models/waveform_dataset_generation.sh) allows you to generate a waveform dataset. 
