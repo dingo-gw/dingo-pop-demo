@@ -2,7 +2,9 @@
 
 ## Example inference
 
-If you want to use a model obtained from [zenodo](https://zenodo.org/uploads/21514462), you can download these and infer the hyperparameter posterior through [this notebook](../notebooks/04a_dingo_pop_inference_example.ipynb).
+If you want to use a model obtained from [zenodo](https://zenodo.org/uploads/21514462), you can download these and infer the hyperparameter posterior through [this notebook](../notebooks/04a_minimal_working_example_dingo_pop.ipynb).
+
+To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
 
 ## Training scripts
 
