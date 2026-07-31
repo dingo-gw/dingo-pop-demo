@@ -2,11 +2,22 @@
 
 ## Example inference
 
-If you want to use a model obtained from [zenodo](https://zenodo.org/uploads/21514462), you can download these and infer the hyperparameter posterior through [this notebook](../notebooks/04a_minimal_working_example_dingo_pop.ipynb).
+If you want to use a model obtained from [zenodo](https://zenodo.org/uploads/21514462), you can download these and infer the hyperparameter posterior through [this notebook](../notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
 
-An example for the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
-
+An example on the use of the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
 To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
+
+## Reproducing figures in the transformer population paper
+
+A few notebooks can be used to reproduce figures from the [transformer population paper](https://arxiv.org/abs/2605.11274): 
+
+| Description                            | Figure(s)         | Notebook                                                                                         |
+| -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
+| Embedding emulator                     | Fig. 6 | [02a_evaluate_embedding_emulator.ipynb](notebooks/02a_evaluate_embedding_emulator.ipynb)         |
+| Detection probability estimator        | Fig. 5            | [03a_plot_pdet_model.ipynb](notebooks/03a_plot_pdet_model.ipynb)                                 |
+| Convention vs SBI comparison           | Fig. 3 (top)      | [04c_dingopop_vs_icarogw_systematics.ipynb](notebooks/04c_dingopop_vs_icarogw_systematics.ipynb) |
+| Convention vs SBI comparison II        | Fig. 8 and Fig. 9 | [04b_dingopop_vs_icarogw_comparison.ipynb](notebooks/04b_dingopop_vs_icarogw_comparison.ipynb)   |
+| Uncertainty scaling with event numbers | Fig. 4            | [04d_scaling_laws.ipynb](notebooks/04d_scaling_laws.ipynb)                                       |
 
 ## Training scripts
 
@@ -15,6 +26,7 @@ If you want to train a model from scratch, you can use the scripts in `training_
 ## Waveform dataset generation
 
 The file in under [this link](data_and_models/waveform_dataset_generation.sh) allows you to generate a waveform dataset. 
+
 
 ## References
 
