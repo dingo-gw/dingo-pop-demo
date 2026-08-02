@@ -1,12 +1,27 @@
 # Dingo-Pop Demo
 
-## Context
+Here, we show how to train and use the gravitational-wave population model introduced in the paper ["End-to-End Population Inference from Gravitational-Wave Strain using Transformers"](https://arxiv.org/abs/2605.11274). Dingo-Pop has two components: a [Dingo](https://github.com/dingo-gw) model for single-event inference (see also https://arxiv.org/abs/2106.12594), which is used to compress event data, and the Dingo-Pop transformer model, which aggregates information from a population of events. 
 
-Here, we show how to train and use the gravitational-wave population model introduced in the paper ["End-to-End Population Inference from Gravitational-Wave Strain using Transformers"](https://arxiv.org/abs/2605.11274). For inference, you will need two models, a [Dingo](https://github.com/dingo-gw) model for single-event inference (see also https://arxiv.org/abs/2106.12594), which is used to compress event data, and the Dingo-Pop transformer model, which aggregates information from a population of events. Both models are available on [Zenodo](https://zenodo.org/uploads/21514462). 
+The models used in the paper are available on [Zenodo](https://zenodo.org/uploads/21514462). Alternatively, training configurations are provided [here](train_settings_examples/). We also provide [notebooks](notebooks/) for reproducing paper figures.
 
-We use only the embedding network part of the Dingo model, which reduces each GW event dataset $d$ to a 32-dimensional summary $z$. The Dingo-Pop model then operates on a set of event embeddings $\\{z_i\\}$ and approximates the hyperparameter posterior, $p(\Lambda | \\{d_i\\})$. The hyperparameters $\Lambda$ of the trained model describe a spectral-siren cosmology, including a Power-Law+Peak mass model along with the Hubble constant. The model is trained to handle population sizes between 25 and 1,000.
+We use only the embedding network part of the Dingo model, which reduces each GW event dataset $d$ to a 32-dimensional summary $z$. The Dingo-Pop model then operates on a set of event embeddings $\\{z_i\\}$ and approximates the hyperparameter posterior, $p(\Lambda | \\{d_i\\})$. The hyperparameters $\Lambda$ of the models used describe a spectral-siren cosmology, including a Power-Law+Peak mass model along with the Hubble constant. Models are trained to accommodate populations of between 25 and 1,000 GW events.
 
 Two auxiliary models are used to accelerate training, a model to emulate detected embeddings, and a model that estimates for given binary parameters the probability of being detected, $p_{\rm det}(\theta)$. 
+
+## Installation
+
+The notebooks and scripts contained in this repository require the [`dingo-pop` branch](https://github.com/dingo-gw/dingo/tree/dingo-pop) of Dingo. This can be cloned using
+```sh
+git clone --branch dingo-pop https://github.com/dingo-gw/dingo.git
+```
+Then create a virtual environment and install Dingo,
+```sh
+python3 -m venv dingo-pop-venv
+source dingo-pop-venv/bin/activate
+cd dingo
+pip install -e ."[dev]"
+```
+This creates an editable install of Dingo, which sees the `dingo-pop` branch.
 
 ## Example inference
 
