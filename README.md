@@ -48,8 +48,14 @@ If you want to train a model from scratch, you can use the scripts in `training_
 
 ## Waveform dataset generation
 
-The file in under [this link](data_and_models/waveform_dataset_generation.sh) allows you to generate a waveform dataset. 
+The following command allows you to generate a waveform dataset
 
+```
+dingo_generate_dataset --settings_file settings.yaml \
+                       --num_processes 32 \
+                       --out_file $RESULTS_LOCATION
+```
+and an example `settings.yaml` file can be found [here](data_and_models/settings.yaml).
 
 ## References
 
