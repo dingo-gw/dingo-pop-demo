@@ -2,7 +2,7 @@
 
 Here, we show how to train and use the gravitational-wave population model introduced in the paper ["End-to-End Population Inference from Gravitational-Wave Strain using Transformers"](https://arxiv.org/abs/2605.11274). Dingo-Pop has two components: a [Dingo](https://github.com/dingo-gw) model for single-event inference (see also https://arxiv.org/abs/2106.12594), which is used to compress event data, and the Dingo-Pop transformer model, which aggregates information from a population of events. 
 
-The models used in the paper are available on [Zenodo](https://zenodo.org/uploads/21514462). Alternatively, training configurations are provided [here](train_settings_examples/). We also provide [notebooks](notebooks/) for reproducing paper figures.
+The models used in the paper are available on [Zenodo](https://zenodo.org/records/21514462). Alternatively, training configurations are provided [here](train_settings_examples/). We also provide [notebooks](notebooks/) for reproducing paper figures.
 
 We use only the embedding network part of the Dingo model, which reduces each GW event dataset $d$ to a 32-dimensional summary $z$. The Dingo-Pop model then operates on a set of event embeddings $\\{z_i\\}$ and approximates the hyperparameter posterior, $p(\Lambda | \\{d_i\\})$. The hyperparameters $\Lambda$ of the models used describe a spectral-siren cosmology, including a Power-Law+Peak mass model along with the Hubble constant. Models are trained to accommodate populations of between 25 and 1,000 GW events.
 
@@ -25,7 +25,7 @@ This creates an editable install of Dingo, which sees the `dingo-pop` branch.
 
 ## Example inference
 
-To use a model obtained from [Zenodo](https://zenodo.org/uploads/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
+To use a model obtained from [Zenodo](https://zenodo.org/records/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
 
 An example on the use of the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
 To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
