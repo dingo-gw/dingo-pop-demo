@@ -44,7 +44,32 @@ A few notebooks can be used to reproduce figures from the [transformer populatio
 
 ## Training scripts
 
-If you want to train a model from scratch, you can use the scripts in `training_scripts`. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. There are a few locations where you will need to specify the location of models, we have marked those with `FILL_PATH`. 
+This section let's you train a model from scratch. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. There are a few locations where you will need to specify the location of models, we have marked those with `FILL_PATH`. 
+
+The corresponding training commands are:
+
+```sh
+dingo_train --settings_file train_settings_examples/01_single_event_npe_model.yaml --train_dir <train-dir>
+
+dingo_train_embedding_emulator --settings_file train_settings_examples/02_embedding_emulator.yaml --train_dir <train-dir>
+
+dingo_train_pdet_model --settings_file train_settings_examples/03_prob_detection_estimator.yaml --train_dir <train-dir>
+
+dingo_population_train --settings_file train_settings_examples/04_dingo_pop.yaml --train_dir <train-dir>
+```
+
+To resume training from the latest checkpoint, use the same training directory and the corresponding training command:
+
+```sh
+dingo_train --train_dir <train-dir> --checkpoint <train-dir>/model_latest.pt
+```
+
+| Training model | Example settings |
+| -------------- | ---------------- |
+| Single-event NPE model | [01_single_event_npe_model.yaml](train_settings_examples/01_single_event_npe_model.yaml) |
+| Embedding emulator | [02_embedding_emulator.yaml](train_settings_examples/02_embedding_emulator.yaml) |
+| Detection probability estimator | [03_prob_detection_estimator.yaml](train_settings_examples/03_prob_detection_estimator.yaml) |
+| Dingo-Pop population model | [04_dingo_pop.yaml](train_settings_examples/04_dingo_pop.yaml) |
 
 ## Waveform dataset generation
 
