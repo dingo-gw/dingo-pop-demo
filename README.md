@@ -25,7 +25,7 @@ This creates an editable install of Dingo, which sees the `dingo-pop` branch.
 
 ## Example inference
 
-To use a model obtained from [Zenodo](https://zenodo.org/uploads/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](../notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
+To use a model obtained from [Zenodo](https://zenodo.org/uploads/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
 
 An example on the use of the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
 To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
