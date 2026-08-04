@@ -49,12 +49,10 @@ This section describes how to train a model from scratch. If you want to train a
 The corresponding training commands are:
 
 ```sh
+export OMP_NUM_THREADS=1
 dingo_train --settings_file train_settings_examples/01_single_event_npe_model.yaml --train_dir <train-dir>
-
 dingo_train_embedding_emulator --settings_file train_settings_examples/02_embedding_emulator.yaml --train_dir <train-dir>
-
 dingo_train_pdet_model --settings_file train_settings_examples/03_prob_detection_estimator.yaml --train_dir <train-dir>
-
 dingo_population_train --settings_file train_settings_examples/04_dingo_pop.yaml --train_dir <train-dir>
 ```
 
