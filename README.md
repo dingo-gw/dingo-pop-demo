@@ -56,7 +56,7 @@ Here, we describe how to train a Dingo-Pop model from scratch (producing models 
 
 The embedding network from the single-event model is used to compress data for Dingo-Pop. To train the single-event model, it is first necessary to generate a waveform dataset,
 ```
-dingo_generate_dataset --settings_file train_settings/00_waveform_dataset_settings.yaml \
+dingo_generate_dataset --settings_file train_settings/00_waveform_dataset_generation.yaml \
                        --num_processes 32 \
                        --out_file $RESULTS_LOCATION
 ```
