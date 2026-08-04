@@ -1,6 +1,6 @@
 # Dingo-Pop Demo
 
-Here, we show how to train and use the gravitational-wave population model introduced in the paper ["End-to-End Population Inference from Gravitational-Wave Strain using Transformers"](https://arxiv.org/abs/2605.11274). Dingo-Pop has two components: a [Dingo](https://github.com/dingo-gw) model for single-event inference (see also https://arxiv.org/abs/2106.12594), which is used to compress event data, and the Dingo-Pop transformer model, which aggregates information from a population of events. 
+Here, we show how to train and use the gravitational-wave population model described in the paper ["End-to-End Population Inference from Gravitational-Wave Strain using Transformers"](https://arxiv.org/abs/2605.11274). Dingo-Pop has two components: a [Dingo](https://github.com/dingo-gw) model for single-event inference (see also https://arxiv.org/abs/2106.12594), which is used to compress event data, and the Dingo-Pop transformer model, which aggregates information from a population of events. 
 
 The models used in the paper are available on [Zenodo](https://zenodo.org/records/21514462). Alternatively, training configurations are provided [here](train_settings_examples/). We also provide [notebooks](notebooks/) for reproducing paper figures.
 
@@ -12,7 +12,7 @@ Two auxiliary models are used to accelerate training, a model to emulate detecte
 
 The notebooks and scripts contained in this repository require the [`dingo-pop` branch](https://github.com/dingo-gw/dingo/tree/dingo-pop) of Dingo. This can be cloned using
 ```sh
-git clone --branch dingo-pop https://github.com/dingo-gw/dingo.git
+git clone --branch dingo-pop-paper https://github.com/dingo-gw/dingo.git
 ```
 Then create a virtual environment and install Dingo,
 ```sh
@@ -21,18 +21,18 @@ source dingo-pop-venv/bin/activate
 cd dingo
 pip install -e ."[dev]"
 ```
-This creates an editable install of Dingo, which sees the `dingo-pop` branch.
+This creates an editable install of Dingo, which sees the `dingo-pop` branch (specifically, the `dingo-pop-paper`-tagged commit).
 
 ## Example inference
 
-To use a model obtained from [Zenodo](https://zenodo.org/records/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
+To use a model from [Zenodo](https://zenodo.org/records/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
 
 An example on the use of the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
 To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
 
 ## Reproducing figures in the transformer population paper
 
-A few notebooks can be used to reproduce figures from the [transformer population paper](https://arxiv.org/abs/2605.11274): 
+A few notebooks can be used to reproduce figures from the paper: 
 
 | Description                            | Figure(s)         | Notebook                                                                                         |
 | -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
@@ -44,7 +44,7 @@ A few notebooks can be used to reproduce figures from the [transformer populatio
 
 ## Training scripts
 
-This section let's you train a model from scratch. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. There are a few locations where you will need to specify the location of models, we have marked those with `FILL_PATH`. 
+This section describes how to train a model from scratch. If you want to train an embedding emulator, you will need to generate a waveform dataset, see section below. There are a few locations where you will need to specify the location of models, we have marked those with `FILL_PATH`. 
 
 The corresponding training commands are:
 
@@ -84,7 +84,7 @@ and an example `settings.yaml` file can be found [here](data_and_models/settings
 
 ## References
 
-Please cite the following, if applicable: 
+If you use Dingo-Pop in your work, please cite the following:
 
 ```bibtex
 @article{Leyde:2026hvm,
@@ -96,11 +96,6 @@ Please cite the following, if applicable:
     month = "5",
     year = "2026"
 }
-```
-
-and 
-
-```bibtex
 @article{Dax:2021tsq,
     author = {Dax, Maximilian and Green, Stephen R. and Gair, Jonathan and Macke, Jakob H. and Buonanno, Alessandra and Sch{\"o}lkopf, Bernhard},
     title = "{Real-Time Gravitational Wave Science with Neural Posterior Estimation}",
