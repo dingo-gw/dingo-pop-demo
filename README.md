@@ -23,14 +23,14 @@ pip install -e ."[dev]"
 ```
 This creates an editable install of Dingo, which sees the `dingo-pop` branch (specifically, the `dingo-pop-paper`-tagged commit).
 
-## Example inference
+## Inference
 
 To use a model from [Zenodo](https://zenodo.org/records/21514462) (DOI: https://doi.org/10.5281/zenodo.21514462), download the model and infer the hyperparameter posterior using [this notebook](notebooks/04a_minimal_working_example_dingo_pop.ipynb). In order to be run all notebooks in the [examples folder](notebooks), we would advise you to download all data and models and copy them in the `data_and_models` folder. 
 
 An example on the use of the embedding emulator can be found [here](notebooks/02a_evaluate_embedding_emulator.ipynb). 
 To use the detection probability estimator, see [this notebook](notebooks/03a_plot_pdet_model.ipynb).
 
-## Reproducing figures in the transformer population paper
+### Reproducing figures in the transformer population paper
 
 A few notebooks can be used to reproduce figures from the paper: 
 
@@ -44,7 +44,7 @@ A few notebooks can be used to reproduce figures from the paper:
 
 ## Training
 
-Here, we describe how to train a Dingo-Pop model from scratch. The various YAML settings files contain some filepaths that should be updated based on your system. We train four models, summarized as follows:
+Here, we describe how to train a Dingo-Pop model from scratch (producing models equivalent to those on Zenodo). The various YAML settings files contain some filepaths that should be updated based on your system. We train four models, summarized as follows:
 | Model | Config file |
 | -------------- | ---------------- |
 | Single-event NPE model | [01_single_event_npe_model.yaml](train_settings_examples/01_single_event_npe_model.yaml) |
