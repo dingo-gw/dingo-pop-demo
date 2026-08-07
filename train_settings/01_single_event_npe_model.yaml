@@ -14,9 +14,9 @@ data:
     - H1
     - L1
   extrinsic_prior:
-    dec: 2.058804189275143
-    ra: -1.59580137229563
-    geocent_time: -0.01621880385450652
+    dec: default
+    ra: default
+    geocent_time: bilby.core.prior.Uniform(minimum=-0.10, maximum=0.10)
     psi: default
     luminosity_distance: bilby.core.prior.Uniform(minimum=100.0, maximum=8000.0)
   ref_time: 1126259462.391
@@ -24,14 +24,13 @@ data:
     "chirp_mass",
     "mass_ratio",
     "luminosity_distance",
-    "psi",
     # "geocent_time",
     # "ra",
     # "dec",
   ]
 
 model:
-  type: nsf+embedding
+  type: embedding
   nsf_kwargs:
     num_flow_steps: 30
     base_transform_kwargs:
@@ -58,15 +57,27 @@ model:
 
 training:
   stage_0:
-    epochs: 350
+    epochs: 100
+    asd_dataset_path: FILL_PATH/asds_O3.hdf5
     freeze_rb_layer: True
     optimizer:
       type: adam
       lr: 0.00006
     scheduler:
       type: cosine
-      T_max: 350
-    batch_size: 2048
+      T_max: 100
+    batch_size: 512
+  stage_1:
+    epochs: 250
+    asd_dataset_path: FILL_PATH/asds_O3.hdf5
+    freeze_rb_layer: False
+    optimizer:
+      type: adam
+      lr: 0.00001
+    scheduler:
+      type: cosine
+      T_max: 250
+    batch_size: 512
 
 # Local settings that have no impact on the final trained network.
 local:
